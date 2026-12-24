@@ -57,12 +57,12 @@ export const projects: Project[] = [
     id: 3,
     title: "Portafolio Médico",
     short_description:
-      "Sitio web profesional desarrollado para una estudiante de medicina. Enfocado en la presentación de trayectoria académica y blog de artículos científicos.",
+      "Sitio web personal para una estudiante de Bioimágenes, con su formación, habilidades, CV descargable y contacto directo por WhatsApp.",
     technologies: "C#, Blazor WebAssembly, Bootstrap, ASP.NET Core",
     github_url: "",
     live_demo_url: "https://portfolio-mar-seven.vercel.app",
     in_production: true,
-    image_url: null,
+    image_url: "/proyectos/portfolio-medico.jpg",
   },
   {
     id: 4,
