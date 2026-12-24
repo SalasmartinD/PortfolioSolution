@@ -15,7 +15,7 @@ const mono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://salasmartin.dev"),
+  metadataBase: new URL("https://portfolio-solution-85fm.vercel.app"),
   title: "Salas Martín - Portafolio",
   description:
     "Software Engineer Full-Stack enfocado en React, TypeScript y Supabase, con experiencia integrando IA en productos reales.",
@@ -28,6 +28,11 @@ export const metadata: Metadata = {
     description:
       "Software Engineer Full-Stack enfocado en React, TypeScript y Supabase, con experiencia integrando IA en productos reales.",
     type: "website",
+    url: "/",
+    locale: "es_AR",
+  },
+  twitter: {
+    card: "summary_large_image",
   },
 };
 
