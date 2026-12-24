@@ -1,8 +1,7 @@
 export const profile = {
   name: "Salas Martín Daniel",
-  role: "Software Engineer Full-Stack",
-  tagline:
-    "Apasionado por el desarrollo de software y la innovación tecnológica. Construyendo el futuro, un código a la vez.",
+  role: "Software Engineer · Full-Stack",
+  current: "AranguriApps · Ing. Informática @ UNLaM",
   aboutParagraphs: [
     "Software Engineer Full-Stack enfocado en el desarrollo de aplicaciones web modernas y en la integración de inteligencia artificial en productos reales. Estudiante avanzado de Ingeniería en Informática en la UNLaM, combino formación académica con experiencia profesional del día a día.",
     "Actualmente trabajo en AranguriApps como Software Engineer Web, donde participo en el ciclo de vida completo de las aplicaciones: desde el diseño y la implementación hasta el despliegue y el mantenimiento. Implemento herramientas basadas en IA para potenciar los productos en los que trabajo, y soy responsable de generar informes de arquitectura y documentación técnica de las funcionalidades que desarrollo, algo que considero clave para ordenar el conocimiento del equipo y facilitar el trabajo a futuro.",
@@ -19,10 +18,3 @@ export const profile = {
     whatsappNumber: "+54 9 11 2764-6848",
   },
 } as const;
-
-export const navSections = [
-  { id: "about", label: "Sobre Mí" },
-  { id: "experience", label: "Experiencia" },
-  { id: "projects", label: "Proyectos" },
-  { id: "contact", label: "Contacto" },
-] as const;

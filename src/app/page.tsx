@@ -1,32 +1,42 @@
-import AboutSection from "@/components/AboutSection";
-import ExperienceSection from "@/components/ExperienceSection";
-import ProjectsSection from "@/components/ProjectsSection";
-import ContactLinks from "@/components/ContactLinks";
 import ContactForm from "@/components/ContactForm";
-import Sidebar from "@/components/Sidebar";
+import ExperienceList from "@/components/ExperienceList";
+import Hero from "@/components/Hero";
+import ProjectList from "@/components/ProjectList";
+import { profile } from "@/data/profile";
+import { projects, workProjects } from "@/data/projects";
+function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
+  return (
+    <section id={id} className="max-w-[720px] scroll-mt-16 py-16">
+      <h2 className="meta mb-6 text-white!">{title}</h2>
+      {children}
+    </section>
+  );
+}
 
 export default function Home() {
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,420px)_1fr] gap-8 px-6 lg:px-12 pt-6">
-      <Sidebar />
-
-      <main className="min-w-0 pt-6 pb-10">
-        <AboutSection />
-        <hr className="my-10 border-white/10" />
-        <ExperienceSection />
-        <hr className="my-10 border-white/10" />
-        <ProjectsSection />
-        <hr className="my-10 border-white/10" />
-
-        <section id="contact" className="py-10 min-h-screen animate-fade-in-up delay-4">
-          <h2 className="text-3xl lg:text-4xl font-bold text-[var(--text-primary)] mb-10 text-center">
-            Contacto
-          </h2>
-          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] gap-6 items-start max-w-4xl mx-auto">
-            <ContactLinks />
-            <ContactForm />
+    <div className="mx-auto w-full max-w-[1152px] px-6 sm:px-10">
+      <Hero projects={[...workProjects, ...projects.slice(0, 3)]} />
+      <main>
+        <Section id="trabajo" title="Trabajo profesional · AranguriApps">
+          <ProjectList projects={workProjects} />
+        </Section>
+        <Section id="proyectos" title="Proyectos propios">
+          <ProjectList projects={projects} />
+        </Section>
+        <Section id="experiencia" title="Experiencia y formación">
+          <ExperienceList />
+        </Section>
+        <Section id="sobre-mi" title="Sobre mí">
+          <div className="flex flex-col gap-4">
+            {profile.aboutParagraphs.map((paragraph) => (
+              <p key={paragraph.slice(0, 24)}>{paragraph}</p>
+            ))}
           </div>
-        </section>
+        </Section>
+        <Section id="contacto" title="Contacto">
+          <ContactForm />
+        </Section>
       </main>
     </div>
   );

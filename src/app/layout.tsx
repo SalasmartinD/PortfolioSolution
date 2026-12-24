@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { Inter, Space_Mono } from "next/font/google";
-import CursorHalo from "@/components/CursorHalo";
+import { Inter, JetBrains_Mono } from "next/font/google";
+import WebBackground from "@/components/WebBackground";
 import Footer from "@/components/Footer";
 import "./globals.css";
 
@@ -9,9 +9,8 @@ const inter = Inter({
   subsets: ["latin"],
 });
 
-const spaceMono = Space_Mono({
+const mono = JetBrains_Mono({
   variable: "--font-mono",
-  weight: ["400", "700"],
   subsets: ["latin"],
 });
 
@@ -34,9 +33,9 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es" className={`${inter.variable} ${spaceMono.variable}`}>
-      <body className="bg-theme min-h-screen antialiased flex flex-col">
-        <CursorHalo />
+    <html lang="es" className={`${inter.variable} ${mono.variable}`}>
+      <body className="min-h-screen antialiased flex flex-col">
+        <WebBackground />
         <div className="flex-1">{children}</div>
         <Footer />
       </body>

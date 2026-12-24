@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { FaPaperPlane } from "react-icons/fa";
 import { contactSchema, type ContactFormValues } from "@/lib/contactSchema";
 
 export default function ContactForm() {
@@ -25,71 +24,61 @@ export default function ContactForm() {
       });
 
       if (response.ok) {
-        setStatus("✅ ¡Mensaje enviado con éxito! Te responderé pronto.");
+        setStatus("Mensaje enviado. Te respondo pronto.");
         reset();
       } else {
-        setStatus("❌ Error al enviar. Intenta de nuevo más tarde.");
+        setStatus("No se pudo enviar. Probá de nuevo más tarde.");
       }
     } catch {
-      setStatus("❌ Error de conexión. Intenta de nuevo más tarde.");
+      setStatus("Falló la conexión. Probá de nuevo más tarde.");
     }
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="glass-card p-6" noValidate>
-      <div className="mb-4">
-        <label htmlFor="name" className="block text-xs font-bold uppercase tracking-wide text-[var(--text-secondary)] mb-2">
+    <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4" noValidate>
+      <div>
+        <label htmlFor="name" className="meta mb-2 block">
           Nombre
         </label>
-        <input id="name" placeholder="Tu nombre" className="custom-input" {...register("name")} />
+        <input id="name" placeholder="Tu nombre" className="field" {...register("name")} />
         {errors.name && <p className="validation-message">{errors.name.message}</p>}
       </div>
 
-      <div className="mb-4">
-        <label htmlFor="email" className="block text-xs font-bold uppercase tracking-wide text-[var(--text-secondary)] mb-2">
+      <div>
+        <label htmlFor="email" className="meta mb-2 block">
           Email
         </label>
-        <input id="email" placeholder="tu@email.com" className="custom-input" {...register("email")} />
+        <input id="email" placeholder="tu@email.com" className="field" {...register("email")} />
         {errors.email && <p className="validation-message">{errors.email.message}</p>}
       </div>
 
-      <div className="mb-4">
-        <label htmlFor="subject" className="block text-xs font-bold uppercase tracking-wide text-[var(--text-secondary)] mb-2">
+      <div>
+        <label htmlFor="subject" className="meta mb-2 block">
           Asunto
         </label>
-        <input id="subject" placeholder="¿De qué se trata?" className="custom-input" {...register("subject")} />
+        <input id="subject" placeholder="¿De qué se trata?" className="field" {...register("subject")} />
         {errors.subject && <p className="validation-message">{errors.subject.message}</p>}
       </div>
 
-      <div className="mb-4">
-        <label htmlFor="message" className="block text-xs font-bold uppercase tracking-wide text-[var(--text-secondary)] mb-2">
+      <div>
+        <label htmlFor="message" className="meta mb-2 block">
           Mensaje
         </label>
         <textarea
           id="message"
           rows={5}
-          placeholder="Cuéntame sobre tu proyecto o consulta..."
-          className="custom-input"
+          placeholder="Contame sobre tu proyecto o consulta..."
+          className="field"
           {...register("message")}
         />
         {errors.message && <p className="validation-message">{errors.message.message}</p>}
       </div>
 
-      <button type="submit" disabled={isSubmitting} className="btn-gradient w-full justify-center mt-2">
-        {isSubmitting ? (
-          <span className="inline-block h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" />
-        ) : (
-          <>
-            <FaPaperPlane /> Enviar Mensaje
-          </>
-        )}
+      <button type="submit" disabled={isSubmitting} className="submit">
+        {isSubmitting ? "Enviando..." : "Enviar mensaje →"}
       </button>
 
-      {status && (
-        <div className="mt-4 rounded-lg border border-white/10 bg-black/30 p-3 text-sm text-[var(--text-primary)]">
-          {status}
-        </div>
-      )}
+      <p aria-live="polite" className="text-white">{status}</p>
     </form>
   );
 }

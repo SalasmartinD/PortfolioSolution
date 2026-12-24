@@ -10,8 +10,8 @@ en Vercel.
 | Capa | Tecnología | Por qué |
 | :--- | :--- | :--- |
 | Framework | Next.js (App Router) + TypeScript | Frontend y funciones serverless en un solo proyecto, sin backend separado. |
-| Estilos | Tailwind CSS v4 | Tema oscuro con glassmorphism, sin dependencias de un framework CSS externo. |
-| Datos | Supabase (PostgreSQL) | La sección de proyectos se consulta server-side con `@supabase/supabase-js`. |
+| Estilos | Tailwind CSS v4 | Tema oscuro minimalista, con una telaraña interactiva en canvas como fondo. |
+| Datos | Archivos TypeScript (`src/data/`) | El contenido cambia poco, así que vive en el código. La carga desde Supabase quedó comentada en `src/lib/supabase.ts`. |
 | Contacto | Resend | El formulario de contacto se maneja desde una Route Handler (`/api/contact`). |
 | Formularios | react-hook-form + zod | Validación tipada de principio a fin. |
 | Hosting | Vercel | Un solo proveedor: frontend, SSR y funciones serverless. |
@@ -34,9 +34,9 @@ en Vercel.
 ```
 src/
   app/            App Router: layout, página principal y la API route de contacto
-  components/     Componentes de UI (sidebar, secciones, formulario, tarjetas)
-  data/           Contenido tipado (perfil, experiencia)
-  lib/            Cliente de Supabase y schema de validación del formulario
+  components/     Componentes de UI (hero, listas, formulario, fondo, buscaminas)
+  data/           Contenido tipado (perfil, experiencia, proyectos)
+  lib/            Cliente de Supabase (comentado) y schema de validación del formulario
   types/          Tipos compartidos (Project)
 ```
 
@@ -44,7 +44,6 @@ src/
 
 Copiá `.env.example` a `.env.local` y completá:
 
-- `SUPABASE_URL` / `SUPABASE_ANON_KEY`: proyecto de Supabase (tabla `projects`).
 - `RESEND_API_KEY`: API key de [resend.com](https://resend.com) para enviar el mail de contacto.
 - `CONTACT_TO_EMAIL`: dirección que recibe los mensajes del formulario.
 - `CONTACT_FROM_EMAIL`: remitente. Usá `onboarding@resend.dev` hasta verificar un dominio propio en Resend.
