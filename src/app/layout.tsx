@@ -19,10 +19,6 @@ export const metadata: Metadata = {
   title: "Salas Martín - Portafolio",
   description:
     "Software Engineer Full-Stack enfocado en React, TypeScript y Supabase, con experiencia integrando IA en productos reales.",
-  icons: {
-    icon: "/favicon.png",
-    apple: "/icon-192.png",
-  },
   openGraph: {
     title: "Salas Martín - Portafolio",
     description:
